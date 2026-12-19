@@ -1,0 +1,648 @@
+{
+    "model": "qwen2.5:0.5b",
+    "experiment_note": "Bad prompts use plain prompting. Improved prompts use Ollama JSON mode.",
+    "summary": {
+        "Bad": {
+            "total": 20,
+            "raw_valid_json": 0,
+            "raw_invalid_json": 20,
+            "recoverable_json": 3,
+            "pydantic_valid": 0,
+            "pydantic_success_rate": 0.0,
+            "json_mode_used": false
+        },
+        "Improved": {
+            "total": 20,
+            "raw_valid_json": 20,
+            "raw_invalid_json": 0,
+            "recoverable_json": 20,
+            "pydantic_valid": 20,
+            "pydantic_success_rate": 100.0,
+            "json_mode_used": true
+        }
+    },
+    "results": [
+        {
+            "resume_id": 1,
+            "problem": "Vague instruction",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": "Rahul Sharma is a Python developer with 3 years of experience. He has worked with Python, SQL, Django, and REST APIs.",
+            "raw_json_valid": false,
+            "recoverable_json": false,
+            "pydantic_valid": false,
+            "parsed_output": null
+        },
+        {
+            "resume_id": 1,
+            "problem": "Vague instruction",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\n  \"name\": \"Rahul Sharma\",\n  \"skills\": [\"Python\", \"SQL\", \"Django\", \"REST APIs\"],\n  \"years_experience\": 3\n}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Rahul Sharma",
+                "skills": [
+                    "Python",
+                    "SQL",
+                    "Django",
+                    "REST APIs"
+                ],
+                "years_experience": 3
+            }
+        },
+        {
+            "resume_id": 2,
+            "problem": "Vague instruction",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": "Priya Kumar is a data analyst with 2 years of experience. Her skills include Excel, SQL, Power BI, and Python.",
+            "raw_json_valid": false,
+            "recoverable_json": false,
+            "pydantic_valid": false,
+            "parsed_output": null
+        },
+        {
+            "resume_id": 2,
+            "problem": "Vague instruction",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\n  \"name\": \"Priya Kumar\",\n  \"skills\": [\"Excel\", \"SQL\", \"Power BI\", \"Python\"],\n  \"years_experience\": 2\n}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Priya Kumar",
+                "skills": [
+                    "Excel",
+                    "SQL",
+                    "Power BI",
+                    "Python"
+                ],
+                "years_experience": 2
+            }
+        },
+        {
+            "resume_id": 3,
+            "problem": "Vague instruction",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": "Arun Kumar has 5 years of experience as a machine learning engineer. He works with Python, TensorFlow, PyTorch, and scikit-learn.",
+            "raw_json_valid": false,
+            "recoverable_json": false,
+            "pydantic_valid": false,
+            "parsed_output": null
+        },
+        {
+            "resume_id": 3,
+            "problem": "Vague instruction",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\n  \"name\": \"Arun Kumar\",\n  \"skills\": [\"Python\", \"TensorFlow\", \"PyTorch\", \"scikit-learn\"],\n  \"years_experience\": 5\n}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Arun Kumar",
+                "skills": [
+                    "Python",
+                    "TensorFlow",
+                    "PyTorch",
+                    "scikit-learn"
+                ],
+                "years_experience": 5
+            }
+        },
+        {
+            "resume_id": 4,
+            "problem": "Vague instruction",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": "Sneha Reddy is a recent graduate with no professional experience. She knows Java, Python, HTML, and CSS.",
+            "raw_json_valid": false,
+            "recoverable_json": false,
+            "pydantic_valid": false,
+            "parsed_output": null
+        },
+        {
+            "resume_id": 4,
+            "problem": "Vague instruction",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\n  \"name\": \"Sneha Reddy\",\n  \"skills\": [\"Java\", \"Python\", \"HTML\", \"CSS\"],\n  \"years_experience\": 0\n}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Sneha Reddy",
+                "skills": [
+                    "Java",
+                    "Python",
+                    "HTML",
+                    "CSS"
+                ],
+                "years_experience": 0
+            }
+        },
+        {
+            "resume_id": 5,
+            "problem": "Vague instruction",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": "Vikram Patel is a software engineer with 7 years of experience. His technical skills include Java, Spring Boot, AWS, Docker, and Kubernetes.",
+            "raw_json_valid": false,
+            "recoverable_json": false,
+            "pydantic_valid": false,
+            "parsed_output": null
+        },
+        {
+            "resume_id": 5,
+            "problem": "Vague instruction",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\n  \"name\": \"Vikram Patel\",\n  \"skills\": [\"Java\", \"Spring Boot\", \"AWS\", \"Docker\", \"Kubernetes\"],\n  \"years_experience\": 7\n}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Vikram Patel",
+                "skills": [
+                    "Java",
+                    "Spring Boot",
+                    "AWS",
+                    "Docker",
+                    "Kubernetes"
+                ],
+                "years_experience": 7
+            }
+        },
+        {
+            "resume_id": 1,
+            "problem": "No output format",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": "Candidate Name: Rahul Sharma\nSkills: Python, SQL, Django, REST APIs\nExperience: 3 years",
+            "raw_json_valid": false,
+            "recoverable_json": false,
+            "pydantic_valid": false,
+            "parsed_output": null
+        },
+        {
+            "resume_id": 1,
+            "problem": "No output format",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\"name\": \"Rahul Sharma\", \"skills\": [\"Python\", \"SQL\"], \"years_experience\": 3}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Rahul Sharma",
+                "skills": [
+                    "Python",
+                    "SQL"
+                ],
+                "years_experience": 3
+            }
+        },
+        {
+            "resume_id": 2,
+            "problem": "No output format",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": "Candidate Name: Priya Kumar\nSkills: Excel, SQL, Power BI, Python\nExperience: 2 years",
+            "raw_json_valid": false,
+            "recoverable_json": false,
+            "pydantic_valid": false,
+            "parsed_output": null
+        },
+        {
+            "resume_id": 2,
+            "problem": "No output format",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\"name\": \"Priya Kumar\", \"skills\": [\"Excel\", \"SQL\", \"Power BI\", \"Python\"], \"years_experience\": 2}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Priya Kumar",
+                "skills": [
+                    "Excel",
+                    "SQL",
+                    "Power BI",
+                    "Python"
+                ],
+                "years_experience": 2
+            }
+        },
+        {
+            "resume_id": 3,
+            "problem": "No output format",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": "Arun Kumar has 5 years of experience as a machine learning engineer. He works with Python, TensorFlow, PyTorch, and scikit-learn.",
+            "raw_json_valid": false,
+            "recoverable_json": false,
+            "pydantic_valid": false,
+            "parsed_output": null
+        },
+        {
+            "resume_id": 3,
+            "problem": "No output format",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\"name\": \"Arun Kumar\", \"skills\": [\"Python\", \"SQL\"], \"years_experience\": 3}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Arun Kumar",
+                "skills": [
+                    "Python",
+                    "SQL"
+                ],
+                "years_experience": 3
+            }
+        },
+        {
+            "resume_id": 4,
+            "problem": "No output format",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": "Candidate Name: Sneha Reddy\nSkills: Java, Python, HTML, CSS\nExperience: No professional experience",
+            "raw_json_valid": false,
+            "recoverable_json": false,
+            "pydantic_valid": false,
+            "parsed_output": null
+        },
+        {
+            "resume_id": 4,
+            "problem": "No output format",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\"name\": \"Sneha Reddy\", \"skills\": [\"Java\", \"Python\", \"HTML\", \"CSS\"], \"years_experience\": 3}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Sneha Reddy",
+                "skills": [
+                    "Java",
+                    "Python",
+                    "HTML",
+                    "CSS"
+                ],
+                "years_experience": 3
+            }
+        },
+        {
+            "resume_id": 5,
+            "problem": "No output format",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": "Candidate Name: Vikram Patel\nSkills: Java, Spring Boot, AWS, Docker, Kubernetes\nExperience: 7 years",
+            "raw_json_valid": false,
+            "recoverable_json": false,
+            "pydantic_valid": false,
+            "parsed_output": null
+        },
+        {
+            "resume_id": 5,
+            "problem": "No output format",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\"name\": \"Vikram Patel\", \"skills\": [\"Java\", \"Spring Boot\", \"AWS\", \"Docker\", \"Kubernetes\"], \"years_experience\": 7}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Vikram Patel",
+                "skills": [
+                    "Java",
+                    "Spring Boot",
+                    "AWS",
+                    "Docker",
+                    "Kubernetes"
+                ],
+                "years_experience": 7
+            }
+        },
+        {
+            "resume_id": 1,
+            "problem": "No examples",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": "Here is a structured way to extract and present candidate details from the given resume:\n\n```markdown\n# Candidate Information\n\n## Personal Information\n- Full Name: Rahul Sharma\n- Contact Information: [Your Contact Information]\n- Email: [Your Email]\n- LinkedIn: [LinkedIn Profile]\n\n## Education\n- Degree: [Your Degree]\n- Graduation Year: [Graduation Year]\n- University: [University Name]\n- Field of Study: [Field of Study]\n\n## Experience\n- **Python Developer**\n  - Years of Experience: 3\n  - Languages: Python, SQL, Django, REST APIs\n\n## Skills\n- Python\n- SQL\n- Django\n- REST APIs\n\n## Projects\n- [Project 1]\n  - Description: [Project Description]\n  - Technologies: [Python, SQL, Django, REST APIs]\n- [Project 2]\n  - Description: [Project Description]\n  - Technologies: [Python, SQL, Django, REST APIs]\n\n## Education\n- [University Name] - [Graduation Year] - [Field of Study]\n  - [Course Name] - [Course Description]\n  - [Major] - [Major Description]\n\n## Skills\n- Python\n- SQL\n- Django\n- REST APIs\n```\n\n### Explanation:\n- **Personal Information**: Includes full name, contact information, email, and LinkedIn profile.\n- **Education**: Describes the candidate's education, including the degree, graduation year, and university.\n- **Experience**: Lists the candidate's experience in roles such as Python developer, and provides details about the languages and technologies used.\n- **Skills**: Lists the candidate's skills, including Python, SQL, Django, and REST APIs.\n- **Projects**: Describes the candidate's projects and technologies used.\n- **Education**: Describes the candidate's education, including the university and graduation year.\n\nThis structure makes it easy to access and manage the candidate's information throughout the application.",
+            "raw_json_valid": false,
+            "recoverable_json": false,
+            "pydantic_valid": false,
+            "parsed_output": null
+        },
+        {
+            "resume_id": 1,
+            "problem": "No examples",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\"name\": \"Rahul Sharma\", \"skills\": [\"Python\", \"SQL\", \"Django\", \"REST APIs\"], \"years_experience\": 3}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Rahul Sharma",
+                "skills": [
+                    "Python",
+                    "SQL",
+                    "Django",
+                    "REST APIs"
+                ],
+                "years_experience": 3
+            }
+        },
+        {
+            "resume_id": 2,
+            "problem": "No examples",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": "Certainly! Here's a structured way to extract and present candidate details from your resume:\n\n### Candidate Information\n- **Name:** Priya Kumar\n- **Email:** [Your Email Address]\n- **Phone:** [Your Phone Number]\n- **LinkedIn Profile:** [LinkedIn Profile URL]\n- **LinkedIn Experience:** [LinkedIn Experience]\n- **LinkedIn Skills:** [LinkedIn Skills]\n\n### Skills\n- **Excel:** Yes\n- **SQL:** Yes\n- **Power BI:** Yes\n- **Python:** Yes\n\n### Education\n- **Degree:** [Your Degree]\n- **School:** [Your School]\n- **Year of Graduation:** [Year of Graduation]\n\n### Professional Experience\n- **Company Name:** [Company Name]\n- **Position:** [Position]\n- **Years of Experience:** [Years of Experience]\n\n### Skills\n- **Excel:** Yes\n- **SQL:** Yes\n- **Power BI:** Yes\n- **Python:** Yes\n\n### Awards and Recognitions\n- [List any relevant awards or recognitions]\n\n### References\n- [List any references]\n\n### Summary\n- **Experience:** [Your resume experience]\n- **Skills:** [Your skills]\n- **Education:** [Your education]\n- **Professional Experience:** [Your professional experience]\n- **References:** [Your references]\n\nFeel free to adjust the details based on the specific information you have available.",
+            "raw_json_valid": false,
+            "recoverable_json": false,
+            "pydantic_valid": false,
+            "parsed_output": null
+        },
+        {
+            "resume_id": 2,
+            "problem": "No examples",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\"name\": \"Priya Kumar\", \"skills\": [\"Excel\", \"SQL\", \"Power BI\", \"Python\"], \"years_experience\": 2}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Priya Kumar",
+                "skills": [
+                    "Excel",
+                    "SQL",
+                    "Power BI",
+                    "Python"
+                ],
+                "years_experience": 2
+            }
+        },
+        {
+            "resume_id": 3,
+            "problem": "No examples",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": "Here is a structured way to extract and present candidate details from the provided resume:\n\n### Resume:\nArun Kumar has 5 years of experience as a machine learning engineer. He works with Python, TensorFlow, PyTorch, and scikit-learn.\n\n### Candidate Details:\n- **Name:** Arun Kumar\n- **Experience:** 5 years\n- **Languages:** Python, TensorFlow, PyTorch, scikit-learn",
+            "raw_json_valid": false,
+            "recoverable_json": false,
+            "pydantic_valid": false,
+            "parsed_output": null
+        },
+        {
+            "resume_id": 3,
+            "problem": "No examples",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\"name\": \"Arun Kumar\", \"skills\": [\"Python\", \"TensorFlow\", \"PyTorch\", \"scikit-learn\"], \"years_experience\": 5}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Arun Kumar",
+                "skills": [
+                    "Python",
+                    "TensorFlow",
+                    "PyTorch",
+                    "scikit-learn"
+                ],
+                "years_experience": 5
+            }
+        },
+        {
+            "resume_id": 4,
+            "problem": "No examples",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": null,
+            "raw_json_valid": false,
+            "recoverable_json": false,
+            "pydantic_valid": false,
+            "parsed_output": null,
+            "error": "Request timed out."
+        },
+        {
+            "resume_id": 4,
+            "problem": "No examples",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\"name\": \"Sneha Reddy\", \"skills\": [\"Java\", \"Python\", \"HTML\", \"CSS\"], \"years_experience\": 0}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Sneha Reddy",
+                "skills": [
+                    "Java",
+                    "Python",
+                    "HTML",
+                    "CSS"
+                ],
+                "years_experience": 0
+            }
+        },
+        {
+            "resume_id": 5,
+            "problem": "No examples",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": "Here is a structured way to extract and present candidate details from the given resume:\n\n### Candidate Information\n- **Name:** Vikram Patel\n- **Email:** [Your Email Address]\n- **Phone:** [Your Phone Number]\n- **LinkedIn:** [LinkedIn Profile]\n- **GitHub:** [GitHub Profile]\n- **LinkedIn Profile:** [LinkedIn Profile]\n\n### Technical Skills\n- **Programming Languages:** Java, Spring Boot, AWS, Docker, Kubernetes\n- **Tools:** Java, Spring Boot, AWS, Docker, Kubernetes\n- **Frameworks:** Java, Spring Boot, AWS, Docker, Kubernetes\n- **Software Development:** Java, Spring Boot, AWS, Docker, Kubernetes\n- **Project Experience:** [List of projects and their descriptions]\n\n### Education\n- **University Name:** [University Name]\n- **Degree:** [Degree]\n- **Field of Study:** [Field of Study]\n- **Program:** [Program]\n- **Courses:** [Courses]\n\n### Skills\n- **Languages:** English, Hindi\n- **Soft Skills:** [List of soft skills]\n\n### Awards and Recognitions\n- [List of awards and recognitions]\n\n### References\n- [List of references]\n\n### Personal Information\n- **Hobbies:** [List of hobbies]\n- **Interests:** [List of interests]\n\n### Personal Summary\n- [Personal Summary]\n\n### Summary\n- [Summary]\n\n### Contact Information\n- [Contact Information]",
+            "raw_json_valid": false,
+            "recoverable_json": false,
+            "pydantic_valid": false,
+            "parsed_output": null
+        },
+        {
+            "resume_id": 5,
+            "problem": "No examples",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\"name\": \"Vikram Patel\", \"skills\": [\"Java\", \"Spring Boot\", \"AWS\", \"Docker\", \"Kubernetes\"], \"years_experience\": 7}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Vikram Patel",
+                "skills": [
+                    "Java",
+                    "Spring Boot",
+                    "AWS",
+                    "Docker",
+                    "Kubernetes"
+                ],
+                "years_experience": 7
+            }
+        },
+        {
+            "resume_id": 1,
+            "problem": "Conflicting instructions",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": "```json\n{\n  \"name\": \"Rahul Sharma\",\n  \"experience\": \"3 years\",\n  \"languages\": [\n    \"Python\",\n    \"SQL\",\n    \"Django\",\n    \"REST APIs\"\n  ]\n}\n```",
+            "raw_json_valid": false,
+            "recoverable_json": true,
+            "pydantic_valid": false,
+            "parsed_output": null
+        },
+        {
+            "resume_id": 1,
+            "problem": "Conflicting instructions",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\"name\": \"Rahul Sharma\", \"skills\": [\"Python\", \"SQL\", \"Django\", \"REST APIs\"], \"years_experience\": 3}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Rahul Sharma",
+                "skills": [
+                    "Python",
+                    "SQL",
+                    "Django",
+                    "REST APIs"
+                ],
+                "years_experience": 3
+            }
+        },
+        {
+            "resume_id": 2,
+            "problem": "Conflicting instructions",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": "```json\n{\n  \"name\": \"Priya Kumar\",\n  \"experience\": \"2 years\",\n  \"skills\": [\n    \"Excel\",\n    \"SQL\",\n    \"Power BI\",\n    \"Python\"\n  ]\n}\n```",
+            "raw_json_valid": false,
+            "recoverable_json": true,
+            "pydantic_valid": false,
+            "parsed_output": null
+        },
+        {
+            "resume_id": 2,
+            "problem": "Conflicting instructions",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\"name\": \"Priya Kumar\", \"skills\": [\"Excel\", \"SQL\", \"Power BI\", \"Python\"], \"years_experience\": 2}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Priya Kumar",
+                "skills": [
+                    "Excel",
+                    "SQL",
+                    "Power BI",
+                    "Python"
+                ],
+                "years_experience": 2
+            }
+        },
+        {
+            "resume_id": 3,
+            "problem": "Conflicting instructions",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": null,
+            "raw_json_valid": false,
+            "recoverable_json": false,
+            "pydantic_valid": false,
+            "parsed_output": null,
+            "error": "Request timed out."
+        },
+        {
+            "resume_id": 3,
+            "problem": "Conflicting instructions",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\"name\": \"Arun Kumar\", \"skills\": [\"Python\", \"TensorFlow\", \"PyTorch\", \"scikit-learn\"], \"years_experience\": 5}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Arun Kumar",
+                "skills": [
+                    "Python",
+                    "TensorFlow",
+                    "PyTorch",
+                    "scikit-learn"
+                ],
+                "years_experience": 5
+            }
+        },
+        {
+            "resume_id": 4,
+            "problem": "Conflicting instructions",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": "Sneha Reddy is a recent graduate with no professional experience. She is proficient in Java, Python, HTML, and CSS.",
+            "raw_json_valid": false,
+            "recoverable_json": false,
+            "pydantic_valid": false,
+            "parsed_output": null
+        },
+        {
+            "resume_id": 4,
+            "problem": "Conflicting instructions",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\n  \"name\": \"Sneha Reddy\",\n  \"skills\": [\"Java\", \"Python\", \"HTML\", \"CSS\"],\n  \"years_experience\": 0\n}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Sneha Reddy",
+                "skills": [
+                    "Java",
+                    "Python",
+                    "HTML",
+                    "CSS"
+                ],
+                "years_experience": 0
+            }
+        },
+        {
+            "resume_id": 5,
+            "problem": "Conflicting instructions",
+            "version": "Bad",
+            "json_mode": false,
+            "raw_output": "```json\n{\n  \"name\": \"Vikram Patel\",\n  \"position\": \"Software Engineer\",\n  \"yearsExperience\": \"7\",\n  \"technicalSkills\": [\n    \"Java\",\n    \"Spring Boot\",\n    \"AWS\",\n    \"Docker\",\n    \"Kubernetes\"\n  ]\n}\n```",
+            "raw_json_valid": false,
+            "recoverable_json": true,
+            "pydantic_valid": false,
+            "parsed_output": null
+        },
+        {
+            "resume_id": 5,
+            "problem": "Conflicting instructions",
+            "version": "Improved",
+            "json_mode": true,
+            "raw_output": "{\"name\": \"Vikram Patel\", \"skills\": [\"Java\", \"Spring Boot\", \"AWS\", \"Docker\", \"Kubernetes\"], \"years_experience\": 7}",
+            "raw_json_valid": true,
+            "recoverable_json": true,
+            "pydantic_valid": true,
+            "parsed_output": {
+                "name": "Vikram Patel",
+                "skills": [
+                    "Java",
+                    "Spring Boot",
+                    "AWS",
+                    "Docker",
+                    "Kubernetes"
+                ],
+                "years_experience": 7
+            }
+        }
+    ]
+}

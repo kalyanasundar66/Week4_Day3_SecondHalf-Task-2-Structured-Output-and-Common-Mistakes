@@ -1,0 +1,140 @@
+{
+    "plain_prompting": {
+        "invalid_count": 5,
+        "total": 5,
+        "results": [
+            {
+                "id": 1,
+                "mode": "Plain prompting",
+                "raw_output": "```json\n{\n  \"name\": \"Rahul Sharma\",\n  \"skills\": [\"Python\", \"SQL\", \"Django\", \"REST APIs\"],\n  \"years_experience\": 3\n}\n```",
+                "valid": false,
+                "parsed_output": null,
+                "error": "Expecting value: line 1 column 1 (char 0)"
+            },
+            {
+                "id": 2,
+                "mode": "Plain prompting",
+                "raw_output": "```json\n{\n  \"name\": \"Priya Kumar\",\n  \"skills\": [\"Excel\", \"SQL\", \"Power BI\", \"Python\"],\n  \"years_experience\": 2\n}\n```",
+                "valid": false,
+                "parsed_output": null,
+                "error": "Expecting value: line 1 column 1 (char 0)"
+            },
+            {
+                "id": 3,
+                "mode": "Plain prompting",
+                "raw_output": "```json\n{\n  \"name\": \"Arun Kumar\",\n  \"skills\": [\"Python\", \"TensorFlow\", \"PyTorch\", \"scikit-learn\"],\n  \"years_experience\": 5\n}\n```",
+                "valid": false,
+                "parsed_output": null,
+                "error": "Expecting value: line 1 column 1 (char 0)"
+            },
+            {
+                "id": 4,
+                "mode": "Plain prompting",
+                "raw_output": "```json\n{\n  \"name\": \"Sneha Reddy\",\n  \"skills\": [\"Java\", \"Python\", \"HTML\", \"CSS\"],\n  \"years_experience\": 0\n}\n```",
+                "valid": false,
+                "parsed_output": null,
+                "error": "Expecting value: line 1 column 1 (char 0)"
+            },
+            {
+                "id": 5,
+                "mode": "Plain prompting",
+                "raw_output": "```json\n{\n  \"name\": \"Vikram Patel\",\n  \"skills\": [\"Java\", \"Spring Boot\", \"AWS\", \"Docker\", \"Kubernetes\"],\n  \"years_experience\": 7\n}\n```",
+                "valid": false,
+                "parsed_output": null,
+                "error": "Expecting value: line 1 column 1 (char 0)"
+            }
+        ]
+    },
+    "json_mode": {
+        "invalid_count": 0,
+        "total": 5,
+        "results": [
+            {
+                "id": 1,
+                "mode": "JSON mode",
+                "raw_output": "{\n  \"name\": \"Rahul Sharma\",\n  \"skills\": [\"Python\", \"SQL\", \"Django\", \"REST APIs\"],\n  \"years_experience\": 3\n}",
+                "valid": true,
+                "parsed_output": {
+                    "name": "Rahul Sharma",
+                    "skills": [
+                        "Python",
+                        "SQL",
+                        "Django",
+                        "REST APIs"
+                    ],
+                    "years_experience": 3
+                },
+                "error": null
+            },
+            {
+                "id": 2,
+                "mode": "JSON mode",
+                "raw_output": "{\n  \"name\": \"Priya Kumar\",\n  \"skills\": [\"Excel\", \"SQL\", \"Power BI\", \"Python\"],\n  \"years_experience\": 2\n}",
+                "valid": true,
+                "parsed_output": {
+                    "name": "Priya Kumar",
+                    "skills": [
+                        "Excel",
+                        "SQL",
+                        "Power BI",
+                        "Python"
+                    ],
+                    "years_experience": 2
+                },
+                "error": null
+            },
+            {
+                "id": 3,
+                "mode": "JSON mode",
+                "raw_output": "{\n  \"name\": \"Arun Kumar\",\n  \"skills\": [\"Python\", \"TensorFlow\", \"PyTorch\", \"scikit-learn\"],\n  \"years_experience\": 5\n}",
+                "valid": true,
+                "parsed_output": {
+                    "name": "Arun Kumar",
+                    "skills": [
+                        "Python",
+                        "TensorFlow",
+                        "PyTorch",
+                        "scikit-learn"
+                    ],
+                    "years_experience": 5
+                },
+                "error": null
+            },
+            {
+                "id": 4,
+                "mode": "JSON mode",
+                "raw_output": "{\n  \"name\": \"Sneha Reddy\",\n  \"skills\": [\"Java\", \"Python\", \"HTML\", \"CSS\"],\n  \"years_experience\": 0\n}",
+                "valid": true,
+                "parsed_output": {
+                    "name": "Sneha Reddy",
+                    "skills": [
+                        "Java",
+                        "Python",
+                        "HTML",
+                        "CSS"
+                    ],
+                    "years_experience": 0
+                },
+                "error": null
+            },
+            {
+                "id": 5,
+                "mode": "JSON mode",
+                "raw_output": "{\n  \"name\": \"Vikram Patel\",\n  \"skills\": [\"Java\", \"Spring Boot\", \"AWS\", \"Docker\", \"Kubernetes\"],\n  \"years_experience\": 7\n}",
+                "valid": true,
+                "parsed_output": {
+                    "name": "Vikram Patel",
+                    "skills": [
+                        "Java",
+                        "Spring Boot",
+                        "AWS",
+                        "Docker",
+                        "Kubernetes"
+                    ],
+                    "years_experience": 7
+                },
+                "error": null
+            }
+        ]
+    }
+}

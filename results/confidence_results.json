@@ -1,0 +1,150 @@
+{
+    "summary": {
+        "total_resumes": 5,
+        "valid_outputs": 5,
+        "invalid_outputs": 0,
+        "correct_extractions": 5,
+        "extraction_accuracy": 100.0,
+        "average_confidence": 1.0,
+        "confidence_is_calibrated": false
+    },
+    "details": [
+        {
+            "id": 1,
+            "valid": true,
+            "output": {
+                "name": "Rahul Sharma",
+                "skills": [
+                    "Python",
+                    "SQL",
+                    "Django",
+                    "REST APIs"
+                ],
+                "years_experience": 3,
+                "confidence": 1.0
+            },
+            "evaluation": {
+                "name_correct": true,
+                "experience_correct": true,
+                "skills_supported": [
+                    "Python",
+                    "SQL",
+                    "Django",
+                    "REST APIs"
+                ],
+                "all_skills_supported": true,
+                "extraction_correct": true
+            }
+        },
+        {
+            "id": 2,
+            "valid": true,
+            "output": {
+                "name": "Priya Kumar",
+                "skills": [
+                    "Excel",
+                    "SQL",
+                    "Power BI",
+                    "Python"
+                ],
+                "years_experience": 2,
+                "confidence": 1.0
+            },
+            "evaluation": {
+                "name_correct": true,
+                "experience_correct": true,
+                "skills_supported": [
+                    "Excel",
+                    "SQL",
+                    "Power BI",
+                    "Python"
+                ],
+                "all_skills_supported": true,
+                "extraction_correct": true
+            }
+        },
+        {
+            "id": 3,
+            "valid": true,
+            "output": {
+                "name": "Arun Kumar",
+                "skills": [
+                    "Python",
+                    "TensorFlow",
+                    "PyTorch",
+                    "scikit-learn"
+                ],
+                "years_experience": 5,
+                "confidence": 1.0
+            },
+            "evaluation": {
+                "name_correct": true,
+                "experience_correct": true,
+                "skills_supported": [
+                    "Python",
+                    "TensorFlow",
+                    "PyTorch",
+                    "scikit-learn"
+                ],
+                "all_skills_supported": true,
+                "extraction_correct": true
+            }
+        },
+        {
+            "id": 4,
+            "valid": true,
+            "output": {
+                "name": "Sneha Reddy",
+                "skills": [
+                    "Java",
+                    "Python",
+                    "HTML",
+                    "CSS"
+                ],
+                "years_experience": 0,
+                "confidence": 1.0
+            },
+            "evaluation": {
+                "name_correct": true,
+                "experience_correct": true,
+                "skills_supported": [
+                    "Java",
+                    "Python",
+                    "HTML",
+                    "CSS"
+                ],
+                "all_skills_supported": true,
+                "extraction_correct": true
+            }
+        },
+        {
+            "id": 5,
+            "valid": true,
+            "output": {
+                "name": "Vikram Patel",
+                "skills": [
+                    "Java",
+                    "Spring Boot",
+                    "AWS",
+                    "Docker",
+                    "Kubernetes"
+                ],
+                "years_experience": 7,
+                "confidence": 1.0
+            },
+            "evaluation": {
+                "name_correct": true,
+                "experience_correct": true,
+                "skills_supported": [
+                    "Java",
+                    "Spring Boot",
+                    "AWS",
+                    "Docker",
+                    "Kubernetes"
+                ],
+                "all_skills_supported": true,
+                "extraction_correct": true
+            }
+        }
+    ]
+}
