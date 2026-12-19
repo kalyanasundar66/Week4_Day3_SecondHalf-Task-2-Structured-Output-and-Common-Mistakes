@@ -1,0 +1,19 @@
+﻿
+[
+  {
+    "type": "Vague instruction",
+    "prompt": "Extract the candidate's full name, technical skills, and professional experience. Return ONLY a JSON object with exactly these keys: name, skills, years_experience. Use a string for name, an array of strings for skills, and an integer for years_experience. Use 0 if the candidate is a fresher. Do not add explanations."
+  },
+  {
+    "type": "No output format",
+    "prompt": "Read the resume and extract the candidate information. Your entire response must be one valid JSON object. Required structure: {\"name\": \"Candidate Name\", \"skills\": [\"Python\", \"SQL\"], \"years_experience\": 3}. Replace example values with information from the resume. Do not use Markdown or code fences."
+  },
+  {
+    "type": "No examples",
+    "prompt": "Extract the candidate's name, skills and professional experience. Follow this example structure: {\"name\": \"Rahul Sharma\", \"skills\": [\"Python\", \"SQL\"], \"years_experience\": 3}. Return only one JSON object. Use the actual resume information, not the example values. For freshers use 0 years. Do not invent skills or experience."
+  },
+  {
+    "type": "Conflicting instructions",
+    "prompt": "Return exactly one valid JSON object and nothing else. Include only three fields: name (string), skills (array of strings), years_experience (integer). Do not include explanations, Markdown, comments or additional text. Use 0 for freshers."
+  }
+]

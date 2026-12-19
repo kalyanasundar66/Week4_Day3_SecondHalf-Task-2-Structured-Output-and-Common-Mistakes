@@ -1,0 +1,18 @@
+﻿[
+  {
+    "type": "Vague instruction",
+    "prompt": "Read this resume and tell me about the person."
+  },
+  {
+    "type": "No output format",
+    "prompt": "Extract the candidate name, skills and experience from this resume."
+  },
+  {
+    "type": "No examples",
+    "prompt": "Return candidate details in a structured way."
+  },
+  {
+    "type": "Conflicting instructions",
+    "prompt": "Return only valid JSON, but also explain every field in a paragraph outside the JSON."
+  }
+]

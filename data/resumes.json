@@ -1,0 +1,22 @@
+﻿[
+  {
+    "id": 1,
+    "resume": "Rahul Sharma is a Python developer with 3 years of experience. He has worked with Python, SQL, Django and REST APIs."
+  },
+  {
+    "id": 2,
+    "resume": "Priya Kumar is a data analyst with 2 years of experience. Her skills include Excel, SQL, Power BI and Python."
+  },
+  {
+    "id": 3,
+    "resume": "Arun Kumar has 5 years of experience as a machine learning engineer. He works with Python, TensorFlow, PyTorch and scikit-learn."
+  },
+  {
+    "id": 4,
+    "resume": "Sneha Reddy is a recent graduate with no professional experience. She knows Java, Python, HTML and CSS."
+  },
+  {
+    "id": 5,
+    "resume": "Vikram Patel is a software engineer with 7 years of experience. His technical skills include Java, Spring Boot, AWS, Docker and Kubernetes."
+  }
+]
