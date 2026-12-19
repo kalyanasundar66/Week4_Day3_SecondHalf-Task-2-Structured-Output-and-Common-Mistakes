@@ -1,43 +1,53 @@
 # Structured Output and Common Mistakes
 
-## 1. Project Overview
+## Project Overview
 
-This project explores how structured prompting and output constraints improve the reliability of Large Language Model (LLM) responses.
+This project explores how prompt design and structured output techniques affect the reliability of Large Language Model (LLM) responses.
 
-The experiments use Ollama with the `qwen2.5:0.5b` model to extract structured information from five sample resumes. The project compares plain prompting with JSON mode, evaluates common prompting mistakes, validates responses using Python's `json` module and Pydantic, and tests whether adding a confidence field provides meaningful information.
+The experiments use a local Ollama model, `qwen2.5:0.5b`, to extract structured information from resume paragraphs, compare plain prompting with JSON mode, validate outputs using Python's `json` module and Pydantic, and evaluate how improved prompts perform compared with poorly designed prompts.
 
-## 2. Objectives
+The project also includes a bonus experiment that adds a confidence field to the extracted information and evaluates whether the model's confidence scores are meaningful.
 
-- Extract candidate information from five sample resume paragraphs.
-- Compare plain prompting with JSON mode using `response_format`.
-- Count invalid JSON outputs.
-- Validate outputs using `json.loads()` and Pydantic.
-- Demonstrate four common prompting mistakes and their improved versions.
-- Compare bad and improved prompts using the same resume dataset.
-- Test an additional confidence field and evaluate its usefulness.
+## Objectives
 
-## 3. Technologies and Model Configuration
+The project covers the following objectives:
+
+1. Extract structured resume information from five sample resumes.
+2. Compare plain prompting with JSON mode using `response_format`.
+3. Count invalid JSON responses.
+4. Validate model responses using `json.loads()` and Pydantic.
+5. Identify four common prompt-writing mistakes.
+6. Rewrite each bad prompt into an improved prompt.
+7. Compare the results of bad and improved prompts.
+8. Test whether adding a confidence field produces meaningful confidence scores.
+
+## Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Python 3.14 | Main programming language |
-| Ollama | Run the LLM locally |
-| Qwen2.5:0.5b | Language model |
-| OpenAI-compatible API | Communicate with Ollama |
-| Pydantic | Schema validation |
-| JSON | Structured data storage |
-| VS Code | Development environment |
+| Ollama | Running the LLM locally |
+| Qwen 2.5 0.5B | Language model |
+| OpenAI-compatible API | Communicating with Ollama |
+| JSON | Structured data representation |
+| Pydantic | Data validation |
+| `json` module | JSON parsing and validation |
+| Requests / OpenAI client | Model communication |
 | Git and GitHub | Version control and project hosting |
 
-**Model configuration**
+## Model Configuration
 
-- Model: `qwen2.5:0.5b`
-- Provider: Ollama
-- API endpoint: `http://localhost:11434/v1`
-- Temperature: 0
-- Execution: Local machine
+| Setting | Value |
+|---|---|
+| Provider | Ollama |
+| Model | `qwen2.5:0.5b` |
+| API endpoint | `http://localhost:11434/v1` |
+| Execution | Local machine |
+| Language | Python |
 
-## 4. Project Structure
+The experiments use plain prompting for both bad and improved prompt groups so that the comparison focuses on prompt wording rather than the additional effect of JSON mode.
+
+## Project Structure
 
 ```text
 Structured Output and Common Mistakes/
@@ -55,119 +65,248 @@ Structured Output and Common Mistakes/
 │   └── confidence_results.json
 │
 ├── src/
+│   ├── __init__.py
 │   ├── schemas.py
 │   ├── model_client.py
 │   ├── structured_output.py
 │   ├── prompt_experiments.py
 │   └── confidence_test.py
 │
+├── .gitignore
 ├── main.py
 ├── requirements.txt
-├── .gitignore
 └── README.md
 ```
 
-## 5. Dataset
+## Dataset
 
-Five sample resume paragraphs were used for the experiments.
+The project uses five sample resume paragraphs.
 
-| ID | Candidate | Experience | Skills |
+| Resume | Name | Years of Experience | Skills |
 |---|---|---:|---|
-| 1 | Rahul Sharma | 3 years | Python, SQL, Django, REST APIs |
-| 2 | Priya Kumar | 2 years | Excel, SQL, Power BI, Python |
-| 3 | Arun Kumar | 5 years | Python, TensorFlow, PyTorch, scikit-learn |
-| 4 | Sneha Reddy | 0 years | Java, Python, HTML, CSS |
-| 5 | Vikram Patel | 7 years | Java, Spring Boot, AWS, Docker, Kubernetes |
+| 1 | Rahul Sharma | 3 | Python, SQL, Django, REST APIs |
+| 2 | Priya Kumar | 2 | Excel, SQL, Power BI, Python |
+| 3 | Arun Kumar | 5 | Python, TensorFlow, PyTorch, scikit-learn |
+| 4 | Sneha Reddy | 0 | Java, Python, HTML, CSS |
+| 5 | Vikram Patel | 7 | Java, Spring Boot, AWS, Docker, Kubernetes |
 
-The dataset includes a fresher profile with zero years of professional experience to test whether the model handles entry-level candidates correctly.
+The expected output for each resume contains three fields:
 
-## 6. Experiment 1: Plain Prompting vs JSON Mode
+- `name`: Candidate's name.
+- `skills`: List of technical skills.
+- `years_experience`: Number of years of professional experience.
 
-### Objective
+## 1. Pydantic Schema
 
-Extract the following fields from each resume:
+The project uses Pydantic to validate the structure and data types of the extracted information.
 
-- `name`: string
-- `skills`: array of strings
-- `years_experience`: integer
+```python
+from pydantic import BaseModel, Field
 
-The experiment compares normal text generation with JSON mode using the same five resumes.
 
-### Example JSON Output
+class ResumeOutput(BaseModel):
+    name: str
+    skills: list[str]
+    years_experience: int = Field(ge=0)
 
-```json
-{
-  "name": "Rahul Sharma",
-  "skills": [
-    "Python",
-    "SQL",
-    "Django",
-    "REST APIs"
-  ],
-  "years_experience": 3
-}
+
+class ResumeOutputWithConfidence(ResumeOutput):
+    confidence: float = Field(ge=0.0, le=1.0)
 ```
 
-### Validation Process
+### Validation Rules
 
-Each model response is evaluated through three stages:
+| Field | Expected Type | Validation |
+|---|---|---|
+| name | String | Must contain a name |
+| skills | List of strings | Must contain skill names |
+| years_experience | Integer | Must be zero or greater |
+| confidence | Float | Must be between 0.0 and 1.0 |
 
-1. **Raw JSON validation:** Check whether the original response can be parsed directly using `json.loads()`.
-2. **JSON recovery:** Attempt to recover JSON when the response contains formatting such as Markdown code fences.
-3. **Pydantic validation:** Check whether the recovered data follows the required schema and data types.
+Pydantic checks whether the response follows the expected schema. It does not independently guarantee that the extracted information is factually correct.
+
+## 2. Plain Prompting vs JSON Mode
+
+### Experiment
+
+The same five resume paragraphs were processed using two approaches:
+
+**Plain prompting**
+
+The model was instructed to return JSON, but no JSON response format constraint was enabled.
+
+**JSON mode**
+
+The model was instructed to return JSON, and JSON mode was enabled through the API's `response_format` option.
 
 ### Results
 
 | Metric | Plain Prompting | JSON Mode |
 |---|---:|---:|
 | Total resumes | 5 | 5 |
-| Raw JSON valid | 0/5 | 5/5 |
-| Raw JSON invalid | 5/5 | 0/5 |
-| Recoverable JSON | 5/5 | 5/5 |
-| Pydantic valid | 5/5 | 5/5 |
+| Raw valid JSON | 0 | 5 |
+| Raw invalid JSON | 5 | 0 |
+| Recoverable JSON | 5 | 5 |
+| Pydantic-valid outputs | 5 | 5 |
+| Pydantic validation success | 100% | 100% |
 
 ### Observations
 
-1. Plain prompting produced responses that were not directly parseable as raw JSON.
-2. All five plain-prompting responses contained recoverable JSON.
-3. JSON mode returned valid raw JSON for all five resumes.
-4. All ten outputs passed Pydantic validation after parsing or recovery.
+- Plain prompting produced responses wrapped in Markdown code fences.
+- These responses failed strict JSON parsing because the raw output contained additional formatting.
+- After removing the Markdown fences, all five responses could be parsed successfully.
+- JSON mode returned valid raw JSON for all five resumes.
+- Both approaches produced five Pydantic-valid outputs after parsing.
 
-### Conclusion
+**Conclusion:** JSON mode was more reliable for producing directly parseable JSON. Plain prompting also produced usable results, but required an additional JSON-cleaning step.
 
-JSON mode produced more consistent machine-readable output than plain prompting in this experiment. However, valid JSON and successful schema validation do not automatically guarantee factual correctness.
+## 3. Common Prompt-Writing Mistakes
 
-## 7. Experiment 2: Bad Prompts vs Improved Prompts
+Four common prompt-writing mistakes were tested.
 
-### Objective
+### Mistake 1: Vague Instructions
 
-Demonstrate how common prompting mistakes affect structured output and compare them with improved prompts.
+**Bad prompt:**
 
-Four common prompting mistakes were tested:
+```text
+Read this resume and get the information.
+```
 
-1. Vague instruction
-2. No output format
-3. No examples
-4. Conflicting instructions
+**Problem:**
 
-Each prompt category was tested against the same five resumes.
+- Does not clearly specify which information to extract.
+- Does not define the expected output structure.
+- Leaves too much room for interpretation.
 
-- Four categories × five resumes = 20 bad-prompt tests.
-- Four categories × five resumes = 20 improved-prompt tests.
-- Total attempted tests = 40.
+**Improved prompt:**
 
-**Experimental control:** Both bad and improved prompts use plain text generation. JSON mode is disabled for this comparison so that the experiment focuses on prompt wording rather than mixing prompt improvements with JSON-mode enforcement.
+```text
+Extract the candidate's name, technical skills,
+and total years of professional experience from
+the resume.
 
-### 7.1 Common Prompting Mistakes
+Return the result as a JSON object with these fields:
+name, skills, and years_experience.
 
-| Mistake | Bad Prompt Approach | Improved Prompt Approach |
-|---|---|---|
-| Vague instruction | Ask the model to process or understand a resume without specifying fields. | Explicitly request name, skills, and years of experience. |
-| No output format | Ask for candidate information without specifying JSON. | Specify JSON output and the required field names and types. |
-| No examples | Provide instructions without showing the expected structure. | Include an example demonstrating the required JSON structure. |
-| Conflicting instructions | Give contradictory requirements about the response format. | Use one consistent instruction and one clearly defined output format. |
+Use a string for name, a list of strings for skills,
+and an integer for years_experience.
 
-### 7.2 Overall Results
+If the candidate is a fresher, return 0 years.
+Do not add explanations or additional fields.
+```
+
+### Mistake 2: No Output Format
+
+**Bad prompt:**
+
+```text
+Identify the candidate's name, skills,
+and years of experience.
+```
+
+**Problem:**
+
+- Does not specify JSON or another structured format.
+- The model may return a paragraph or bullet points.
+- Automated parsing becomes difficult.
+
+**Improved prompt:**
+
+```text
+Extract the candidate's name, skills,
+and years of professional experience.
+
+Return only a JSON object using this structure:
+
+{
+  "name": "Candidate Name",
+  "skills": ["Skill 1", "Skill 2"],
+  "years_experience": 3
+}
+
+Do not include Markdown fences or explanatory text.
+```
+
+### Mistake 3: No Examples
+
+**Bad prompt:**
+
+```text
+Extract the resume details and return JSON.
+```
+
+**Problem:**
+
+- Does not demonstrate the expected structure.
+- Does not explain how to handle a fresher.
+- May produce inconsistent field values.
+
+**Improved prompt:**
+
+```text
+Extract the candidate's name, skills,
+and years of professional experience.
+
+Example:
+
+Input:
+"Anita has 2 years of experience working with
+Python and SQL."
+
+Output:
+{
+  "name": "Anita",
+  "skills": ["Python", "SQL"],
+  "years_experience": 2
+}
+
+For a fresher, use 0 for years_experience.
+
+Now extract the information from the supplied resume.
+Return only the JSON object.
+```
+
+### Mistake 4: Conflicting Instructions
+
+**Bad prompt:**
+
+```text
+Return only JSON. Explain your answer in detail
+and include a summary after the JSON.
+```
+
+**Problem:**
+
+- Requests JSON only but also asks for an explanation.
+- The instructions conflict.
+- The response may contain extra text that prevents JSON parsing.
+
+**Improved prompt:**
+
+```text
+Extract the candidate's name, technical skills,
+and years of professional experience.
+
+Return exactly one JSON object with these fields:
+name, skills, and years_experience.
+
+Do not include explanations, summaries,
+Markdown formatting, or any text outside the JSON object.
+
+For a fresher, use 0 for years_experience.
+```
+
+## 4. Bad Prompts vs Improved Prompts
+
+### Experiment Method
+
+- Four prompt categories were tested.
+- Five resumes were used for each category.
+- Both groups used plain prompting.
+- JSON mode was disabled in both groups to isolate the effect of prompt wording.
+- Each group therefore contained 20 attempted tests.
+
+### Overall Results
 
 | Metric | Bad Prompts | Improved Prompts |
 |---|---:|---:|
@@ -175,67 +314,54 @@ Each prompt category was tested against the same five resumes.
 | Raw valid JSON | 0 | 5 |
 | Raw invalid JSON | 20 | 15 |
 | Recoverable JSON | 4 | 20 |
-| Pydantic valid | 0 | 20 |
-| Pydantic success rate | 0% | 100% |
-| Request timeouts | 2 | 0 |
+| Pydantic-valid outputs | 0 | 20 |
+| Pydantic validation success | 0% | 100% |
+| Timeouts | 2 | 0 |
 
-**Note:** The two bad-prompt timeouts are included in the 20 attempted tests and counted as unsuccessful. The improved-prompt results show that all 20 responses could be recovered and passed Pydantic validation, even though 15 were not directly parseable as raw JSON.
+**Important distinction:** Although all 20 improved-prompt responses were recoverable and passed Pydantic validation, only 5 responses were valid raw JSON without any cleanup. The remaining 15 required JSON recovery before validation.
 
-### 7.3 Category-Level Results
+### Category-Level Results
 
-| Prompt Category | Bad Pydantic Valid | Improved Pydantic Valid |
-|---|---:|---:|
-| Vague instruction | 0/5 | 5/5 |
-| No output format | 0/5 | 5/5 |
-| No examples | 0/5 | 5/5 |
-| Conflicting instructions | 0/5 | 5/5 |
-| **Total** | **0/20** | **20/20** |
+| Prompt Category | Bad Prompt: Recoverable JSON | Bad Prompt: Pydantic Valid | Improved Prompt: Recoverable JSON | Improved Prompt: Pydantic Valid |
+|---|---:|---:|---:|---:|
+| Vague instruction | 0/5 | 0/5 | 5/5 | 5/5 |
+| No output format | 0/5 | 0/5 | 5/5 | 5/5 |
+| No examples | 0/5 | 0/5 | 5/5 | 5/5 |
+| Conflicting instructions | 4/5 attempted responses | 0/5 | 5/5 | 5/5 |
+| **Total** | **4/20** | **0/20** | **20/20** | **20/20** |
 
-### 7.4 Observations
+The bad-prompt experiment also encountered two request timeouts: one in the no-examples category and one in the conflicting-instructions category.
 
-1. Bad prompts produced inconsistent or unusable responses, with no outputs passing Pydantic validation.
-2. Improved prompts achieved 100% Pydantic validation success.
-3. Only five improved responses were directly valid raw JSON; the remaining 15 required JSON recovery.
-4. Two requests using bad prompts timed out.
-5. Explicit field names, data types, examples, and consistent instructions helped improve the output structure.
+### Observations
+
+1. Bad prompts produced inconsistent responses and failed Pydantic validation.
+2. Improved prompts clearly specified the extraction fields and expected output structure.
+3. Improved prompts achieved 20 out of 20 Pydantic-valid outputs.
+4. Improved prompts also reduced the number of timeouts in this experiment.
+5. However, 15 improved-prompt responses still required JSON recovery.
 
 ### Conclusion
 
-Improved prompts achieved 100% Pydantic validation success compared with 0% for bad prompts in this experiment.
+The experiment demonstrates that clear instructions, explicit output formats, and consistent constraints can improve structured extraction reliability.
 
-The comparison used plain prompting for both groups, helping isolate the effect of prompt wording. Nevertheless, the results are based on a small dataset and one local model.
+The improved prompts achieved a 100% Pydantic validation success rate, compared with 0% for the bad prompts in this experiment.
 
-## 8. Experiment 3: Bonus Challenge – Confidence Field
+These results apply to this particular model, dataset, and experiment; they should not be treated as a guarantee of the same performance on other models or datasets.
+
+## 5. Bonus Experiment: Confidence Field
 
 ### Objective
 
-Extend the output schema by adding a confidence field and evaluate whether the model's confidence values provide meaningful information.
+The bonus experiment adds a `confidence` field to the extracted resume information.
 
-### Extended Pydantic Schema
+The confidence value must be between `0.0` and `1.0`.
 
-```python
-from pydantic import BaseModel, Field
-
-class ResumeOutput(BaseModel):
-    name: str
-    skills: list[str]
-    years_experience: int = Field(ge=0)
-
-class ResumeOutputWithConfidence(ResumeOutput):
-    confidence: float = Field(ge=0.0, le=1.0)
-```
-
-### Example Output
+Example:
 
 ```json
 {
   "name": "Rahul Sharma",
-  "skills": [
-    "Python",
-    "SQL",
-    "Django",
-    "REST APIs"
-  ],
+  "skills": ["Python", "SQL", "Django"],
   "years_experience": 3,
   "confidence": 1.0
 }
@@ -248,155 +374,173 @@ class ResumeOutputWithConfidence(ResumeOutput):
 | Total resumes | 5 |
 | Valid outputs | 5 |
 | Invalid outputs | 0 |
-| Correct extractions | 5 |
+| Evaluator-correct extractions | 5 |
 | Extraction accuracy | 100% |
-| Average confidence | 1.0 |
+| Average confidence | 0.8 |
 | Confidence calibrated | No |
 
 ### Observations
 
-1. All five responses passed schema validation.
-2. The basic evaluator marked all five extractions as correct.
-3. Every response returned a confidence value of `1.0`.
-4. The confidence value did not vary across the five resumes.
-5. The experiment did not demonstrate reliable confidence calibration.
+- All five outputs passed validation.
+- All five extractions were correct according to the experiment's evaluator.
+- The average confidence score was 0.8.
+- The confidence experiment did not demonstrate reliable confidence calibration.
 
-### Conclusion
+### Why Confidence Is Not Necessarily Reliable
 
-Adding a confidence field is technically possible, and all five outputs passed validation. However, returning `1.0` for every resume does not demonstrate that the model can estimate its confidence reliably.
+A model can produce a high confidence score even when its answer is incorrect. A confidence field is a model-generated estimate, not proof that the answer is correct.
 
-A larger evaluation dataset containing both correct and incorrect predictions would be required to assess confidence calibration properly.
+A larger dataset and comparison between confidence scores and actual correctness would be required to evaluate calibration more reliably.
 
-## 9. Overall Experiment Summary
+**Conclusion:** Adding a confidence field is technically possible, but this small experiment does not establish that the model's confidence scores are well calibrated.
 
-| Experiment | Main Result |
-|---|---|
-| Plain prompting | 0/5 raw JSON valid; 5/5 recoverable and Pydantic-valid |
-| JSON mode | 5/5 raw JSON valid and Pydantic-valid |
-| Bad prompts | 0/20 Pydantic-valid; 2 timeouts |
-| Improved prompts | 20/20 recoverable and Pydantic-valid |
-| Confidence experiment | 5/5 valid and evaluator-correct; confidence not calibrated |
+## 6. JSON Parsing and Validation
 
-## 10. Key Learnings
+The project uses two levels of validation.
 
-1. Explicit output instructions help models produce predictable structured responses.
-2. JSON mode improves machine-readable output consistency.
-3. Markdown code fences can cause strict JSON parsing failures even when the enclosed JSON is valid.
-4. Pydantic helps enforce required fields and data types.
-5. Schema validation does not guarantee factual correctness.
-6. Vague and conflicting prompts can produce inconsistent or unusable outputs.
-7. Confidence values should be evaluated against actual prediction correctness rather than accepted at face value.
-8. Experiments should control variables to distinguish prompt improvements from output-mode improvements.
+### Level 1: JSON Parsing
 
-## 11. Generated Result Files
+```python
+import json
 
-The project saves experiment outputs in the `results/` directory.
+data = json.loads(model_response)
+```
 
-| File | Description |
-|---|---|
-| `structured_output_results.json` | Plain prompting and JSON mode results |
-| `prompt_comparison.json` | Bad-prompt and improved-prompt comparison |
-| `confidence_results.json` | Confidence field experiment and evaluation |
+This checks whether the response is valid JSON.
 
-These files contain the detailed outputs and validation results generated by the experiments.
+### Level 2: Pydantic Validation
 
-## 12. Installation and Execution
+```python
+validated_data = ResumeOutput.model_validate(data)
+```
+
+This checks whether the parsed data follows the expected schema.
+
+### JSON Recovery
+
+The project also attempts to recover JSON from responses containing Markdown code fences or additional formatting.
+
+This allows responses that fail strict parsing to be cleaned and parsed again.
+
+The project reports raw JSON validity separately from recoverable JSON validity so that cleanup does not hide formatting problems.
+
+## 7. How to Run the Project
 
 ### Prerequisites
 
-- Python 3.14
-- Ollama installed
-- Qwen2.5:0.5b model downloaded
-- Git installed
+Install:
 
-### Step 1: Clone the repository
+- Python 3.14
+- Ollama
+- Git
+
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/kalyanasundar66/Week4_Day3_SecondHalf-Task-2-Structured-Output-and-Common-Mistakes.git
 ```
 
-### Step 2: Navigate to the project
+### Step 2: Navigate to the Project
 
 ```bash
 cd Week4_Day3_SecondHalf-Task-2-Structured-Output-and-Common-Mistakes
 ```
 
-### Step 3: Create a virtual environment
+### Step 3: Create a Virtual Environment
 
-```bash
+Windows PowerShell:
+
+```powershell
 python -m venv .venv
 ```
 
-Activate it on Windows PowerShell:
+### Step 4: Activate the Virtual Environment
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### Step 4: Install dependencies
+### Step 5: Install Dependencies
 
 ```powershell
-python -m pip install -r requirements.txt
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 ```
 
-### Step 5: Download the model
+### Step 6: Start Ollama
+
+Make sure Ollama is installed and running.
+
+Pull the model:
 
 ```powershell
 ollama pull qwen2.5:0.5b
 ```
 
-### Step 6: Ensure Ollama is running
+Check the installed model:
 
-Make sure the Ollama service is running before executing the Python application.
+```powershell
+ollama list
+```
 
-### Step 7: Run the project
+### Step 7: Run the Project
 
 ```powershell
 python main.py
 ```
 
-### Available Menu Options
+Select the appropriate menu option to run an individual experiment or all experiments.
 
-```text
-STRUCTURED OUTPUT AND COMMON MISTAKES
+## 8. Results Files
 
-1. Compare plain prompting and JSON mode
-2. Test bad prompts vs improved prompts
-3. Test confidence field
-4. Run all experiments
-0. Exit
-```
+The experiment results are saved in the `results/` directory.
 
-Select option `4` to execute all experiments.
+| File | Description |
+|---|---|
+| `structured_output_results.json` | Plain prompting vs JSON mode results |
+| `prompt_comparison.json` | Bad prompts vs improved prompts results |
+| `confidence_results.json` | Confidence field experiment results |
 
-## 13. Limitations
+These files preserve the experiment outputs and summary metrics for review.
 
-- The experiments use only five sample resumes.
-- The model is a small local model (`qwen2.5:0.5b`).
-- Some bad-prompt requests timed out.
-- The prompt comparison uses one model and a small dataset, so results may not generalize to other models.
-- Improved prompts still produced 15 responses that required JSON recovery.
-- Pydantic checks schema compliance, not factual correctness.
-- The factual evaluator used in the confidence experiment is basic and has limited coverage.
-- A constant confidence score of 1.0 does not establish confidence calibration.
-- Results may differ with other models, prompts, and execution environments.
+## 9. Key Learnings
 
-## 14. Conclusion
+1. JSON mode can improve the reliability of producing machine-readable JSON.
+2. Clear and specific prompts reduce ambiguity.
+3. Explicit output schemas make automated validation easier.
+4. Examples can demonstrate the expected response structure.
+5. Conflicting instructions can make responses harder to parse and validate.
+6. JSON parsing and Pydantic validation check different aspects of an output.
+7. A schema-valid response is not necessarily factually correct.
+8. Model-generated confidence scores should not automatically be treated as calibrated probabilities.
 
-This project demonstrates how structured prompting, JSON mode, and Pydantic validation can improve the consistency and usability of LLM-generated outputs.
+## 10. Limitations
 
-Plain prompting produced recoverable JSON for all five resumes, but the responses were not directly parseable as raw JSON. JSON mode returned valid raw JSON for all five resumes.
+- The experiments use a small dataset of only five resumes.
+- The model used is a small local model, `qwen2.5:0.5b`.
+- Results may differ with larger models and different datasets.
+- Some plain-prompting responses require JSON cleanup.
+- Pydantic validation checks structure and data types, not complete factual correctness.
+- The confidence experiment is too small to establish reliable calibration.
+- Results may vary between model runs.
 
-The common-mistakes experiment showed that improved prompt wording substantially increased schema validation success. Both bad and improved prompts used plain text generation, allowing the comparison to focus on prompt quality. Improved prompts achieved 20/20 Pydantic-valid outputs, although 15 required JSON recovery.
+## 11. Final Conclusion
 
-Finally, the confidence experiment showed that adding a confidence field is possible, but a constant confidence score of 1.0 does not demonstrate meaningful calibration.
+This project demonstrates how structured output techniques and better prompt design can improve the reliability of LLM-based information extraction.
 
-**Overall, reliable structured output requires clear instructions, appropriate output constraints, schema validation, and independent factual verification.**
+The comparison between plain prompting and JSON mode showed that JSON mode produced valid raw JSON for all five resumes, while plain prompting required additional cleanup.
 
----
+The bad-prompt and improved-prompt experiments showed a significant improvement in schema validation success, from 0% to 100% in the tested dataset.
 
-**Repository:** [Structured Output and Common Mistakes – GitHub](https://github.com/kalyanasundar66/Week4_Day3_SecondHalf-Task-2-Structured-Output-and-Common-Mistakes)
+The bonus confidence experiment successfully added a confidence field, but the results did not establish reliable confidence calibration.
 
-**Model:** `qwen2.5:0.5b`  
-**Environment:** Python 3.14 + Ollama  
-**Status:** Experiments executed; results documented.
+Overall, the project demonstrates the importance of clear instructions, structured response formats, JSON parsing, and schema validation when building reliable LLM applications.
+
+## GitHub Repository
+
+**Repository:**  
+https://github.com/kalyanasundar66/Week4_Day3_SecondHalf-Task-2-Structured-Output-and-Common-Mistakes
+
+**Project:** Structured Output and Common Mistakes
+
+**Status:** Core assignment requirements and bonus confidence experiment implemented and documented.
