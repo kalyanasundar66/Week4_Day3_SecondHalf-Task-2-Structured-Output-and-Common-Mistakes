@@ -5,8 +5,9 @@
         "invalid_outputs": 0,
         "correct_extractions": 5,
         "extraction_accuracy": 100.0,
-        "average_confidence": 1.0,
-        "confidence_is_calibrated": false
+        "average_confidence": 0.8,
+        "confidence_is_calibrated": false,
+        "confidence_note": "A single small test set cannot establish calibration. Compare confidence with accuracy over many examples and confidence ranges before claiming calibration."
     },
     "details": [
         {
@@ -26,13 +27,9 @@
             "evaluation": {
                 "name_correct": true,
                 "experience_correct": true,
-                "skills_supported": [
-                    "Python",
-                    "SQL",
-                    "Django",
-                    "REST APIs"
-                ],
-                "all_skills_supported": true,
+                "skills_correct": true,
+                "missing_skills": [],
+                "extra_skills": [],
                 "extraction_correct": true
             }
         },
@@ -53,13 +50,9 @@
             "evaluation": {
                 "name_correct": true,
                 "experience_correct": true,
-                "skills_supported": [
-                    "Excel",
-                    "SQL",
-                    "Power BI",
-                    "Python"
-                ],
-                "all_skills_supported": true,
+                "skills_correct": true,
+                "missing_skills": [],
+                "extra_skills": [],
                 "extraction_correct": true
             }
         },
@@ -80,13 +73,9 @@
             "evaluation": {
                 "name_correct": true,
                 "experience_correct": true,
-                "skills_supported": [
-                    "Python",
-                    "TensorFlow",
-                    "PyTorch",
-                    "scikit-learn"
-                ],
-                "all_skills_supported": true,
+                "skills_correct": true,
+                "missing_skills": [],
+                "extra_skills": [],
                 "extraction_correct": true
             }
         },
@@ -102,18 +91,14 @@
                     "CSS"
                 ],
                 "years_experience": 0,
-                "confidence": 1.0
+                "confidence": 0.0
             },
             "evaluation": {
                 "name_correct": true,
                 "experience_correct": true,
-                "skills_supported": [
-                    "Java",
-                    "Python",
-                    "HTML",
-                    "CSS"
-                ],
-                "all_skills_supported": true,
+                "skills_correct": true,
+                "missing_skills": [],
+                "extra_skills": [],
                 "extraction_correct": true
             }
         },
@@ -135,14 +120,9 @@
             "evaluation": {
                 "name_correct": true,
                 "experience_correct": true,
-                "skills_supported": [
-                    "Java",
-                    "Spring Boot",
-                    "AWS",
-                    "Docker",
-                    "Kubernetes"
-                ],
-                "all_skills_supported": true,
+                "skills_correct": true,
+                "missing_skills": [],
+                "extra_skills": [],
                 "extraction_correct": true
             }
         }

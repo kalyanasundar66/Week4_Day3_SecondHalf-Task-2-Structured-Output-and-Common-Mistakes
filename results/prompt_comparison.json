@@ -1,6 +1,6 @@
 {
     "model": "qwen2.5:0.5b",
-    "experiment_note": "Bad prompts use plain prompting. Improved prompts use Ollama JSON mode.",
+    "experiment_note": "Both bad and improved prompts use plain prompting. JSON mode is disabled for both groups to isolate the effect of prompt wording.",
     "summary": {
         "Bad": {
             "total": 20,
@@ -18,7 +18,7 @@
             "recoverable_json": 20,
             "pydantic_valid": 20,
             "pydantic_success_rate": 100.0,
-            "json_mode_used": true
+            "json_mode_used": false
         }
     },
     "results": [
