@@ -140,7 +140,7 @@ Resume:
 
                 # Improved prompts use Ollama JSON mode.
                 # Bad prompts use normal text generation.
-                use_json_mode = version == "Improved"
+                use_json_mode = False
 
                 try:
                     raw_output = get_response(

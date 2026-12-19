@@ -113,7 +113,7 @@ The experiment compares normal text generation with JSON mode.
 Each response is evaluated through three stages:
 
 1. **Raw JSON validation:** Use `json.loads()` to check whether the original response is valid JSON without modification.
-2. **JSON recovery:** If raw parsing fails, remove Markdown code fences and attempt JSON parsing again.
+2. **JSON recovery:** If raw parsing fails, remove Markdown code fences or extract the JSON object from surrounding text and attempt parsing again.
 3. **Pydantic validation:** Validate the parsed data against the required schema.
 
 This separates formatting problems from schema validation problems.
@@ -190,7 +190,9 @@ Use 0 for freshers.
 Do not invent information.
 ```
 
-**Observation:** The vague prompt generated descriptive text rather than the required JSON structure. The improved prompt returned valid structured output.
+**Observation:**
+
+The bad prompt generated descriptive text rather than the required JSON structure. The improved prompt produced recoverable JSON that passed Pydantic validation for all five resumes. However, the raw responses still failed strict JSON parsing.
 
 ### B. No Output Format
 
@@ -221,12 +223,9 @@ Use the exact field names and data types.
 Do not add explanations.
 ```
 
-**Observation:** The improved prompt consistently returned valid JSON. However, schema validation alone did not guarantee correct extraction. Two outputs in this category contained factual errors:
+**Observation:**
 
-- Arun Kumar was returned with 3 years instead of 5 years, and his skills were incomplete or incorrect.
-- Sneha Reddy was returned with 3 years instead of 0 years.
-
-These outputs passed Pydantic because they had the required field names and data types. This demonstrates why factual accuracy must be checked separately.
+The improved prompt produced recoverable JSON and passed Pydantic validation for all five resumes. However, strict raw JSON parsing failed for all five responses.
 
 ### C. No Examples
 
@@ -256,7 +255,9 @@ Now extract the same fields from the supplied resume.
 Use the exact schema and do not invent information.
 ```
 
-**Observation:** The bad prompt generated lengthy explanations and unnecessary sections. The improved prompt returned valid JSON and passed Pydantic validation for all five resumes.
+**Observation:**
+
+The bad prompt produced invalid JSON for four returned responses, while one request timed out. The improved prompt produced raw valid JSON and passed Pydantic validation for all five resumes.
 
 ### D. Conflicting Instructions
 
@@ -289,44 +290,75 @@ Do not include explanations, Markdown,
 additional fields, or text outside the JSON object.
 ```
 
-**Observation:** Some bad responses used incorrect field names or Markdown code fences. The improved prompt consistently returned the required structure.
+**Observation:**
+
+The bad prompt produced four unsuccessful responses and one timeout. The improved prompt produced recoverable JSON and passed Pydantic validation for all five resumes, although strict raw JSON parsing failed for all five.
 
 ## 3. Bad Prompts vs Improved Prompts: Results
 
 ### Experiment Summary
 
+The latest experiment used plain prompting for both bad and improved prompts. JSON mode was disabled for both versions.
+
 | Metric | Bad Prompts | Improved Prompts |
 |---|---:|---:|
 | Total tests | 20 | 20 |
-| Raw valid JSON | 0 | 20 |
-| Raw invalid JSON | 20 | 0 |
-| Recoverable JSON | 3 | 20 |
+| Raw valid JSON | 0 | 5 |
+| Raw invalid JSON | 20 | 15 |
+| Recoverable JSON | 4 | 20 |
 | Pydantic valid | 0 | 20 |
 | Pydantic success rate | 0% | 100% |
+| Request timeouts | 2 | 0 |
 
-### Category-Level Observations
+### Category-Level Results
 
 | Prompt mistake | Bad prompt outcome | Improved prompt outcome |
 |---|---|---|
-| Vague instruction | 5 invalid JSON | 5 Pydantic-valid |
-| No output format | 5 invalid JSON | 5 Pydantic-valid |
-| No examples | 5 invalid JSON, including 1 timeout | 5 Pydantic-valid |
-| Conflicting instructions | 5 unsuccessful tests, including 1 timeout | 5 Pydantic-valid |
+| Vague instruction | 0/5 recoverable | 5/5 Pydantic-valid |
+| No output format | 0/5 recoverable | 5/5 Pydantic-valid |
+| No examples | 0/5 recoverable; 1 timeout | 5/5 raw JSON-valid and Pydantic-valid |
+| Conflicting instructions | 4/5 recoverable; 1 timeout | 5/5 Pydantic-valid |
 
-The bad-prompt experiment recorded two request timeouts. These were counted as unsuccessful tests.
+### Understanding the Results
 
-### Important Experimental Limitation
+The improved prompts increased Pydantic validation success from 0% to 100%.
 
-The bad prompts used plain prompting, while the improved prompts used Ollama JSON mode.
+They also increased recoverable JSON from 4/20 to 20/20.
 
-Therefore, the comparison changes two factors simultaneously:
+However, only 5 of the 20 improved responses were valid raw JSON without preprocessing. The remaining 15 responses required JSON recovery, such as removing Markdown code fences or extracting the JSON object.
 
-- Prompt quality
-- Output-generation mode
+The bad-prompt experiment recorded two request timeouts:
 
-The results demonstrate the effectiveness of the combined improved-prompt and JSON-mode approach. They do not isolate the independent effect of prompt rewriting.
+- No examples: Resume 4.
+- Conflicting instructions: Resume 3.
 
-Also, Pydantic success measures structural compliance, not factual correctness. The incorrect Arun Kumar and Sneha Reddy outputs in the improved No output format category demonstrate this limitation.
+These timeouts were counted as unsuccessful tests in the summary.
+
+### Experimental Control
+
+In the latest version of the experiment, both bad and improved prompts use plain prompting:
+
+```python
+use_json_mode = False
+```
+
+This means the output mode is held constant across both groups.
+
+Therefore, the comparison provides a better test of prompt wording than the earlier experiment, where the bad prompts used plain prompting and improved prompts used JSON mode.
+
+### Important Observation: Schema Validity vs Factual Accuracy
+
+Pydantic validates field names and data types. It does not independently verify whether the extracted information matches the original resume.
+
+For example, a response can contain:
+
+- The correct candidate name.
+- A skills array containing strings.
+- An integer for years of experience.
+
+Yet the experience or skills may still be factually incorrect.
+
+Therefore, structural validation and factual accuracy must be evaluated separately.
 
 ## 4. Bonus Experiment: Confidence Field
 
@@ -371,7 +403,7 @@ Extend the output schema by adding a confidence field and evaluate whether the m
 ### Observations
 
 - All five responses passed schema validation.
-- The basic evaluator marked all five extractions as correct.
+- The evaluator marked all five extractions as correct.
 - Every response returned a confidence value of 1.0.
 - The confidence value did not vary across the five resumes.
 - Calibration was not demonstrated by this experiment.
@@ -388,8 +420,8 @@ A larger evaluation dataset with difficult examples, incorrect predictions, and 
 |---|---|
 | Plain prompting | 0/5 raw JSON valid; 5/5 recoverable and Pydantic-valid |
 | JSON mode | 5/5 raw JSON valid and Pydantic-valid |
-| Bad prompts | 0/20 Pydantic-valid |
-| Improved prompts | 20/20 Pydantic-valid |
+| Bad prompts | 0/20 Pydantic-valid; 4/20 recoverable |
+| Improved prompts | 5/20 raw JSON-valid; 20/20 recoverable and Pydantic-valid |
 | Confidence experiment | 5/5 valid and evaluator-correct; confidence not calibrated |
 
 ## 6. Key Learnings
@@ -488,7 +520,7 @@ Select option `4` to execute all experiments.
 - The experiments use only five sample resumes.
 - The model is a small local model (`qwen2.5:0.5b`).
 - Some bad-prompt requests timed out.
-- Improved prompts used JSON mode, so prompt quality and generation mode were not independently controlled.
+- Improved prompts sometimes returned JSON wrapped in Markdown code fences, requiring recovery.
 - Pydantic checks schema compliance, not factual correctness.
 - The factual evaluator used in the confidence experiment is basic and has limited coverage.
 - A constant confidence score of 1.0 does not establish confidence calibration.
@@ -500,7 +532,7 @@ This project demonstrates how structured prompting, JSON mode, and Pydantic vali
 
 Plain prompting produced recoverable JSON for all five resumes, but Markdown code fences prevented direct parsing. JSON mode returned valid raw JSON for all five resumes.
 
-The common-mistakes experiment showed a substantial improvement in structural validation when using improved prompts together with JSON mode. However, the factual errors found in two outputs highlight that valid JSON does not necessarily mean correct information.
+The latest common-mistakes experiment showed that improved prompt wording increased Pydantic validation success from 0% to 100% when both groups used plain prompting. However, only 5 of the 20 improved responses were raw-valid JSON, demonstrating that recoverable JSON and directly parseable JSON are different outcomes.
 
 Finally, the confidence experiment showed that adding a confidence field is technically possible, but meaningful calibration requires more extensive testing.
 
